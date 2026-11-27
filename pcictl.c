@@ -7,7 +7,7 @@
  * through sysfs resourceN, the pci-epf-test register block, and the sysfs
  * knobs (remove, rescan, reset, bind).
  *
- *   cc -O2 -Wall -o pcictl pcictl.c $(pkg-config --cflags --libs libpci)
+ *   make pcictl                (in pciutils, Linux only)
  *
  *   pcictl ls                                  functions, BARs, drivers
  *   pcictl info   <bdf>                        ids, command, status, BARs, link, MSI
@@ -77,7 +77,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include <pci/pci.h>
+#include "lib/pci.h"
 
 #define SYSFS "/sys/bus/pci/devices"
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
